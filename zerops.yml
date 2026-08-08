@@ -4,10 +4,7 @@ zerops:
       base: nodejs@20
       buildCommands:
         - npm install
-      deployFiles:
-        - index.js
-        - package.json
-        - node_modules
+      deployFiles: ./
     run:
       base: nodejs@20
       ports:
