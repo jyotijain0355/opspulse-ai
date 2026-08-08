@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpsPulse AI Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen p-8 font-sans">
+  <div class="max-w-4xl mx-auto space-y-6">
+    <header class="border-b border-slate-700 pb-4 flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold text-emerald-400">OpsPulse AI Engine</h1>
+        <p class="text-slate-400 text-sm">Automated Infrastructure Diagnostic & Healing</p>
+      </div>
+      <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-semibold">Live on Zerops</span>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+        <h2 class="text-lg font-semibold mb-4 text-emerald-300">Run Health Diagnostic</h2>
+        <button onclick="runHealthCheck()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2 rounded-lg transition">Check Engine Status</button>
+        <pre id="healthOutput" class="mt-4 bg-slate-950 p-4 rounded-lg text-xs font-mono text-slate-300 overflow-x-auto min-h-[120px]">Click button to run status check...</pre>
+      </div>
+
+      <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+        <h2 class="text-lg font-semibold mb-4 text-emerald-300">Analyze System Logs</h2>
+        <button onclick="analyzeLogs()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2 rounded-lg transition">Trigger AI Analysis</button>
+        <pre id="analysisOutput" class="mt-4 bg-slate-950 p-4 rounded-lg text-xs font-mono text-slate-300 overflow-x-auto min-h-[120px]">Click button to send telemetry logs...</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function runHealthCheck() {
+      const output = document.getElementById('healthOutput');
+      output.innerText = 'Checking...';
+      const res = await fetch('/health');
+      const data = await res.json();
+      output.innerText = JSON.stringify(data, null, 2);
+    }
+
+    async function analyzeLogs() {
+      const output = document.getElementById('analysisOutput');
+      output.innerText = 'Analyzing telemetry logs...';
+      const res = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ logs: ["ERROR 502 High Latency on Zerops Router"], metric: "CPU_SPIKE" })
+      });
+      const data = await res.json();
+      output.innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
